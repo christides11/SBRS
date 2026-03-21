@@ -1,7 +1,7 @@
 ﻿// https://github.com/MirrorNetworking/Mirror/blob/master/Assets/Mirror/Core/Tools/Extensions.cs
 using System;
 
-namespace SBRSLibrary
+namespace SBRSLibrary.Core
 {
     public static class Extensions
     {

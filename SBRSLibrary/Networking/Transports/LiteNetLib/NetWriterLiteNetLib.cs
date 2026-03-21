@@ -30,6 +30,7 @@ namespace SBRSLibrary.Transports.LiteNetLib
 
         public override void WriteBytes(byte[] value)
         {
+            if (value == null) return;
             writer.PutBytesWithLength(value);
         }
 

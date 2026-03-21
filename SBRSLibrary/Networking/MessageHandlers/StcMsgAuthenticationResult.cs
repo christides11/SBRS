@@ -8,7 +8,7 @@ namespace SBRSLibrary.MessageHandling
 {
     public class StcMsgInitializationResult : MessageHandlerBase
     {
-        public StcMsgInitializationResult(NetworkingManagerBase manager) : base(manager)
+        public StcMsgInitializationResult(SessionManagerBase manager) : base(manager)
         {
         }
 
@@ -18,8 +18,10 @@ namespace SBRSLibrary.MessageHandling
         {
             var msg = new MsgInitializationResults();
             msg.Deserialize(reader);
-            Console.WriteLine("Got Results back.");
+            Console.WriteLine($"Got Authetication result. Got secret {msg.secret}.");
             sender.isAuthenticated = true;
+            Manager.SetSecretForPeer(sender.Id, msg.secret);
+            Manager.ClientOnVerifiedByServer(sender);
         }
     }
 }

@@ -36,6 +36,7 @@ namespace SBRSLibrary.Transports.LiteNetLib
 
         public override byte[] GetRemainingBytes()
         {
+            if (dataReader.AvailableBytes <= 0) return null;
             return dataReader.GetRemainingBytes();
         }
 

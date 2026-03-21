@@ -6,7 +6,7 @@ namespace SBRSLibrary.Transports
 {
     public class TransportBase
     {
-        public NetworkingManagerBase Manager;
+        public SessionManagerBase Manager;
         
         protected ClientType clientType;
         protected NetReader netReader;

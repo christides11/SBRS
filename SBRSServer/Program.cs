@@ -7,27 +7,31 @@ namespace SBRSServer
 {
     class Program
     {
-        private static NetworkingManagerBase networkingManager = new NetworkingManagerServerBased();
+        private static SessionHandlerServerClient _sessionHandler = new SessionHandlerServerClient();
         
         static void Main(string[] args)
         {
-            networkingManager.Transport = new TransportLiteNetLib(){ Manager = networkingManager };
+            _sessionHandler.Transport = new TransportLiteNetLib(){ Manager = _sessionHandler };
 
-            networkingManager.StartServer(9050, "backstep");
+            // Initial data.
+            _sessionHandler.expectedClientCount = 3;
+            _sessionHandler.maxPlayerCount = 3;
+            
+            _sessionHandler.StartServer(9050, "backstep");
             
             // Register the event handler
             AppDomain.CurrentDomain.ProcessExit += new EventHandler(OnProcessExit);
             
             while (true)
             {
-                networkingManager.Tick();
-                Thread.Sleep(15);
+                _sessionHandler.Tick();
+                Thread.Sleep(10);
             }
         }
 
         private static void OnProcessExit(object sender, EventArgs e)
         {
-            networkingManager?.Transport?.Shutdown();
+            _sessionHandler?.Transport?.Shutdown();
         }
     }
 }

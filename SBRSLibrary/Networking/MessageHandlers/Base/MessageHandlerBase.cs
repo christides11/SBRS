@@ -6,9 +6,9 @@ namespace SBRSLibrary.MessageHandling
 {
     public class MessageHandlerBase
     {
-        public NetworkingManagerBase Manager;
+        public SessionManagerBase Manager;
 
-        public MessageHandlerBase(NetworkingManagerBase manager)
+        public MessageHandlerBase(SessionManagerBase manager)
         {
             this.Manager = manager;
         }

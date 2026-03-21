@@ -1,5 +1,7 @@
 ﻿// https://github.com/MirrorNetworking/Mirror/blob/master/Assets/Mirror/Core/NetworkMessages.cs
 
+using SBRSLibrary.Core;
+
 namespace SBRSLibrary.Messages
 {
     // for performance, we (ab)use c# generics to cache the message id in a static field

@@ -6,7 +6,8 @@ namespace SBRSLibrary.Transports
 {
     public class NetClient
     {
-        public NetworkingManagerBase Manager;
+        public bool initialized;
+        public SessionManagerBase Manager;
         public MessageSource MessageHandler;
         
         public virtual void ClientRegisterDefaultMessages()
@@ -20,6 +21,7 @@ namespace SBRSLibrary.Transports
             var writer = Manager.Transport.GetNetworkWriter();
             writer.Cleanup();
             writer.WriteUShort(msgId);
+            writer.WriteInt(Manager.GetSecretForPeer(target.Id));
             message.Serialize(writer);
             Manager.Transport.Send(target, writer.Data);
         }

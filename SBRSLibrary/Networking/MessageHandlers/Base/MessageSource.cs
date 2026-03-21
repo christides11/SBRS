@@ -7,11 +7,11 @@ namespace SBRSLibrary.MessageHandling
 {
     public class MessageSource
     {
-        public NetworkingManagerBase Manager;
+        public SessionManagerBase Manager;
 
         public Dictionary<ushort, NetworkMessageDelegate> MessageHandlers = new();
         
-        public MessageSource(NetworkingManagerBase manager)
+        public MessageSource(SessionManagerBase manager)
         {
             this.Manager = manager;
         }
@@ -48,9 +48,13 @@ namespace SBRSLibrary.MessageHandling
             {
                 try
                 {
-                    if (requireAuthentication && !conn.isAuthenticated)
+                    var secret = reader.GetInt();
+                    
+                    if (requireAuthentication && (!conn.isAuthenticated || handler.Manager.GetSecretForPeer(conn.Id) != secret))
                     {
-                        Console.WriteLine("Not authenticated, executing anyway.");
+                        Console.WriteLine("Peer failed authentication check, Ignoring their message.");
+                        // TODO: Disconnect them.
+                        return;
                     }
 
                     handler.Execute(conn, reader, channelId);
